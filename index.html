@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MazoDev3-Portfolio</title>
+    <link rel="stylesheet" href="">
+</head>
+<body>
+    <header>
+        <!--Header-->
+        <h1>MazoDev3-Portfolio</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+    <!--hero section-->
+    <section id="home" class="hero fade-in">
+        <h2>Hello ,i'm <span>MazoDev3</span></h2>
+        <p>passionate Web Developer solving real-life problems with modern technology.</p>
+    </section>
+    <!--about section-->
+    <section id="about" class="fade-in">
+        <h2 class="h2">About Me</h2>
+        <p>
+            i am MazoDev3.i completed primary and secondary school in an English section,
+            then studied software development for  Two years in French and have a BTS (Brevet de technicien supperieur).
+            I speak HTML,CSS,JavaScript,Java,Android Java,ionic,and PHP.
+             i'm passionate about web development and creating solutions for real-world problems.      
+        </p>
+        <a href="#projects" class="btn">View My Work</a>
+    </section>
+    <!--projects sections-->
+    <section id="projects" class="fade-in">
+        <h2 class="h2">Projects</h2>
+            <div class="project-card">
+                <h3>Stock Management systeme</h3>
+                <p>A php & Mysql-based app to manage stock,add/eddit produits, and track inventory.</p>
+                <a href="https://github.com/MazoDev3/stock-management-system"target="_blank"  class="btn">View on GitHub</a>
+            <!--link to add my wamp project-->
+               <a href="gestionStock/index.php" target="_blank" class="btn"> View Project</a>
+            </div>
+    </section>
+    <!--contact section-->
+    <section id="contact" class="fade-in">
+            <h2 class="h2">Contact</h2>
+            <p>Email: <a href=" mailto:mazoorchele@gmail.com">mazoorchele@gmail.com</a></p>
+            <p>GitHub: <a href="https://github.com/MazoDev3" target="_blank">github.com/MazoDev3</a></p>
+            <p>Whatsapp : <a href=""> +237 6 75 06 .. ..</a></p>
+            <footer class="foot">
+                &copy; 2025 MK Orchele. All rights reserved.
+              </footer>
+    </section>
+    <script>
+        const faders=document.querySelectorAll('.fade-in');
+        const appearOptions={ threshold:0.2};
+        const appearOnScroll =new
+        IntersectionObserver(function(entries,appearOnScroll){
+            entries.forEach(entry=>{ 
+                if(!entry.isIntersecting)return;
+                 entry.target.classList.add('appear');
+                 appearOnScroll.unobserve(entry.target);
+            });
+        }
+        ,appearOptions);
+        faders.forEach(faders=>{
+            appearOnScroll.observe(faders)
+        });
+    </script>
+    <style>
+        
+body{
+    font-family: arial,sans-serif;
+    margin:0;
+    background: #f4f4f4;
+    color: #333;
+}
+header{
+    background: #222;
+    color:white;
+    padding: 15px;
+    text-align: center;
+
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+header nav a{
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+.hero{
+    padding: 80px 20px;
+    text-align: center;
+    background: linear-gradient(135deg,#0077cc);
+    color: white;   
+}
+/*span color*/
+.hero span{
+    color: #ffdd57;
+}
+/* a color links*/
+.btn{
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #ffdd57;
+    color: black;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+/* a color links when click piont on changes color*/
+.btn:hover{
+    background-color: #ffdd57;
+}
+section{
+    padding: 50px 20px;
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+.h2{
+    color: #0077cc;
+}
+.project-card{
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin-top: 10px;
+    transition: transform 0.3s ease;
+}
+/*project  when click  it tansform*/
+.project-card:hover{
+    transform: scale(1.05);
+}
+.fade-in{
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out,transform 0.8s ease-out;
+}
+.fade-in.appear{
+    opacity: 1;
+    transform: translateY();
+}
+.project-card a{
+    display: inline-block;
+    margin-top:10px;
+    color: white;
+    background: #0077cc;
+    padding:8px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+
+}
+.foot{
+    text-align: center;
+}
+
+    </style>
+</body>
+</html>
